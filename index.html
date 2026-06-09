@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>동아일보 채용설명회</title>
+<meta name="theme-color" content="#fff9f0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff9f0;--white:#ffffff;--ink:#2d2416;--ink2:#7a6a52;--ink3:#c4b49a;
+  --orange:#ff7a2f;--yellow:#ffd23f;--pink:#ff6b9d;--blue:#4a9eff;--green:#3dba6f;
+  --border:#f0e6d3;
+  --yonsei:#003876;--korea:#8b0000;--skku:#4a7c3f;
+}
+html,body{height:100%;background:#f5ead6}
+body{font-family:'Nunito',sans-serif;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh}
+
+/* ── 헤더 ── */
+.header{background:var(--orange);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.header-left{display:flex;align-items:center;gap:10px}
+.header-emoji{font-size:28px;line-height:1;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.header-title{font-size:18px;font-weight:900;color:white;letter-spacing:-0.5px}
+.header-sub{font-size:10px;color:rgba(255,255,255,0.8);font-weight:700;letter-spacing:1px}
+
+/* ── 로그인 ── */
+.login-wrap{padding:28px 22px}
+.login-hero{text-align:center;margin-bottom:28px}
+.login-big-emoji{font-size:72px;display:block;margin-bottom:12px;animation:wave 2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.login-title{font-size:24px;font-weight:900;color:var(--ink);line-height:1.3;margin-bottom:6px}
+.login-title span{color:var(--orange)}
+.login-sub{font-size:13px;color:var(--ink2);line-height:1.7}
+.bubble{background:var(--white);border:2px solid var(--border);border-radius:20px;padding:20px;margin-bottom:20px;position:relative}
+.bubble::before{content:'💬';position:absolute;top:-14px;left:20px;font-size:20px}
+.input-label{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px;display:block;letter-spacing:0.5px}
+.fun-input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:12px;background:var(--bg);font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;color:var(--ink);margin-bottom:16px;outline:none;-webkit-appearance:none;transition:all 0.2s}
+.fun-input:focus{border-color:var(--orange);background:white}
+.school-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.school-card{padding:12px 6px;background:var(--white);border:2px solid var(--border);border-radius:14px;cursor:pointer;font-size:11px;font-weight:800;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;transition:all 0.15s}
+.school-card:active{transform:scale(0.93)}
+.school-card img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+.school-card.selected{border-color:var(--orange);background:#fff5ef;color:var(--ink)}
+.school-card.selected img{filter:none}
+.school-card-sub{font-size:9px;color:var(--ink3);font-weight:700}
+.login-hint{font-size:12px;color:var(--pink);text-align:center;min-height:16px;margin:8px 0}
+.fun-btn{width:100%;padding:16px;background:var(--orange);color:white;border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;cursor:pointer;opacity:0.3;transition:all 0.2s;box-shadow:0 4px 0 #c4541a}
+.fun-btn.ready{opacity:1}
+.fun-btn.ready:active{transform:translateY(3px);box-shadow:0 1px 0 #c4541a}
+
+/* ── 토스트 ── */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:300;white-space:nowrap;animation:toastUp 0.3s ease,toastOut 0.3s ease 2.2s forwards}
+@keyframes toastUp{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes toastOut{from{opacity:1}to{opacity:0}}
+
+/* ── 유저바 ── */
+.user-bar{background:var(--white);border-bottom:2px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.user-name-text{font-size:14px;font-weight:900;color:var(--ink)}
+.school-badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;color:white;display:flex;align-items:center;gap:4px}
+.badge-yonsei{background:var(--yonsei)}.badge-korea{background:var(--korea)}.badge-skku{background:var(--skku)}
+.school-badge img{width:14px;height:14px;border-radius:50%;object-fit:contain;background:white;padding:1px}
+.btn-home-fun{padding:6px 14px;background:var(--bg);border:2px solid var(--border);border-radius:20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer}
+
+/* ── 카메라 안내 ── */
+.camera-guide{background:var(--yellow);padding:12px 18px;display:flex;align-items:center;gap:10px;border-bottom:2px solid #f0d030}
+.camera-guide-text{font-size:12px;color:var(--ink);line-height:1.6;font-weight:700}
+.camera-guide-text strong{display:block;font-size:13px;font-weight:900}
+
+/* ── 홈 메뉴 ── */
+.home-section{padding:20px}
+.home-greeting{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.home-greeting span{color:var(--orange)}
+.home-sub{font-size:12px;color:var(--ink2);margin-bottom:18px;font-weight:700}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-card{background:var(--white);border:2px solid var(--border);border-radius:18px;padding:18px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all 0.15s}
+.menu-card:active{transform:scale(0.95)}
+.menu-icon{font-size:32px;margin-bottom:8px;display:block}
+.menu-title{font-size:14px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.menu-desc{font-size:11px;color:var(--ink2);line-height:1.5;font-weight:700}
+.menu-card.orange-card{background:#fff5ef;border-color:#ffd4b8}
+.menu-card.yellow-card{background:#fffbef;border-color:#ffedb0}
+.menu-card.pink-card{background:#fff0f5;border-color:#ffc8dc}
+.menu-card.blue-card{background:#f0f7ff;border-color:#b8d8ff}
+.menu-card.green-card{background:#f0faf4;border-color:#b0e8c4}
+
+/* ── 스탬프 ── */
+.stamp-section{padding:18px}
+.stamp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.stamp-label{font-size:13px;font-weight:900;color:var(--ink)}
+.stamp-count{font-size:13px;font-weight:900;color:var(--orange)}
+.pbar{height:8px;background:var(--border);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:8px;transition:width 0.5s ease}
+.pfill.gold{background:linear-gradient(90deg,var(--yellow),var(--green))}
+.stamp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.stamp-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:14px;border:2px solid var(--border);background:var(--white);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:all 0.2s}
+.stamp-cell:not(.done):active{transform:scale(0.88)}
+.stamp-cell.done{border-color:var(--orange);background:#fff5ef;box-shadow:0 3px 8px rgba(255,122,47,0.25);animation:stampIn 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.stamp-cell svg{width:52%;height:52%}
+.stamp-cell:not(.done) svg{opacity:0.15}
+.stamp-cell.done svg path,.stamp-cell.done svg rect,.stamp-cell.done svg circle,.stamp-cell.done svg line,.stamp-cell.done svg polyline,.stamp-cell.done svg polygon{stroke:var(--orange)}
+.stamp-num{position:absolute;bottom:3px;right:5px;font-size:9px;color:var(--ink3);font-weight:800}
+.stamp-cell.done .stamp-num{color:rgba(255,122,47,0.4)}
+@keyframes stampIn{0%{transform:scale(0.3) rotate(-10deg);opacity:0}80%{transform:scale(1.1) rotate(2deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.stamp-divider{border:none;border-top:2px dashed var(--border);margin:4px 0 14px}
+.stamp-grid-lec{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stamp-cell-lec{aspect-ratio:2.4/1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:2px solid var(--border);background:var(--white);font-size:12px;font-weight:900;color:var(--ink3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all 0.15s}
+.stamp-cell-lec:active{transform:scale(0.95)}
+.stamp-cell-lec.done{border-color:var(--yellow);background:#fffbef;color:#8a7000;box-shadow:0 3px 8px rgba(255,210,63,0.3)}
+
+/* 랭킹 버튼 */
+.ranking-btn-wrap{padding:0 18px 4px}
+.ranking-btn{width:100%;padding:13px;background:var(--white);border:2px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s}
+.ranking-btn:active{background:var(--orange);color:white;border-color:var(--orange)}
+
+/* ── 팝업 ── */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(45,36,22,0.6);z-index:100;align-items:center;justify-content:center;padding:20px}
+.confirm-overlay.show{display:flex}
+.confirm-box{background:var(--bg);border:3px solid var(--border);border-radius:24px;padding:28px 24px;width:100%;max-width:320px;text-align:center}
+.confirm-title{font-size:20px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.confirm-sub{font-size:13px;color:var(--ink2);margin-bottom:24px;line-height:1.7;font-weight:700}
+.confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbtn-cancel{padding:13px;background:var(--white);border:2px solid var(--border);border-radius:14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink2)}
+.cbtn-ok{padding:13px;background:var(--orange);border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;cursor:pointer;color:white;box-shadow:0 3px 0 #c4541a}
+
+/* ── 좌석 안내 ── */
+#seat-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;max-width:480px;margin:0 auto;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;transform:translateY(100%);transition:transform 0.45s cubic-bezier(0.34,1.1,0.64,1)}
+#seat-screen.show{display:flex;transform:translateY(0)}
+.seat-school-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:20px;color:white;font-size:13px;font-weight:900;margin-bottom:18px}
+.seat-school-badge img{width:20px;height:20px;border-radius:50%;object-fit:contain;background:white;padding:1px}
+.seat-welcome{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.seat-desc{font-size:13px;color:var(--ink2);margin-bottom:24px;font-weight:700}
+.seat-svg-wrap{width:100%;max-width:300px;margin:0 auto 20px}
+.seat-zone-hint{display:none}
+.seat-enter-btn{width:100%;max-width:300px;padding:16px;border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;cursor:pointer;color:white;box-shadow:0 4px 0 rgba(0,0,0,0.25);transition:all 0.15s}
+.seat-enter-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.25)}
+
+/* ── 서브화면 ── */
+.sub-topbar{background:var(--white);color:var(--ink);padding:13px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--border)}
+.sub-topbar-title{font-size:16px;font-weight:900;flex:1}
+.sub-close{background:none;border:none;color:var(--ink2);font-size:22px;cursor:pointer;padding:0;font-weight:900}
+
+#timetable-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;max-width:480px;margin:0 auto;overflow-y:auto}
+.tt-body{padding:16px}
+.tt-card{background:var(--white);border:2px solid var(--border);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.tt-card-header{padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--border);background:#fff5ef}
+.tt-time{font-size:11px;font-weight:900;color:white;background:var(--orange);padding:4px 10px;border-radius:20px;white-space:nowrap}
+.tt-session{font-size:14px;font-weight:900;color:var(--ink)}
+.tt-card-body{padding:10px 16px 12px}
+.tt-row{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+.tt-row:last-child{border-bottom:none}
+.tt-row-label{font-size:10px;font-weight:800;color:var(--ink3);width:44px;flex-shrink:0;padding-top:2px}
+.tt-row-val{font-size:13px;color:var(--ink2);line-height:1.6;flex:1;font-weight:700}
+
+#jokbo-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;max-width:480px;margin:0 auto;flex-direction:column}
+#jokbo-screen.show{display:flex;flex-direction:column}
+.jokbo-body{flex:1;overflow-y:auto;padding:14px}
+.year-tabs{display:flex;gap:6px;margin-bottom:14px}
+.year-tab{flex:1;padding:8px 4px;background:var(--white);border:2px solid var(--border);border-radius:20px;font-size:12px;font-weight:900;color:var(--ink2);cursor:pointer;text-align:center;transition:all 0.15s;font-family:'Nunito',sans-serif}
+.year-tab.active{background:var(--orange);color:white;border-color:var(--orange)}
+.jokbo-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px}
+.jokbo-card-title{font-size:14px;font-weight:900;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.timeline{display:flex;flex-direction:column}
+.timeline-item{display:flex;gap:12px;position:relative}
+.timeline-item:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--border);border-radius:2px}
+.tl-dot{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;z-index:1}
+.tl-content{flex:1;padding-bottom:14px}
+.tl-title{font-size:13px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.tl-date{font-size:12px;color:var(--ink3);font-weight:700}
+.result-box{background:#fff5ef;border:2px solid #ffd4b8;border-radius:12px;padding:14px;display:flex;align-items:center;gap:14px}
+.result-num{font-size:44px;font-weight:900;color:var(--orange);line-height:1}
+.result-label{font-size:13px;color:var(--ink2);line-height:1.8;font-weight:700}
+.exam-card{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.exam-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:10px;color:white}
+.exam-badge.essay{background:var(--pink)}
+.exam-badge.writing{background:var(--blue)}
+.exam-q{font-size:14px;color:var(--ink2);line-height:1.9;font-weight:700}
+.exam-empty{text-align:center;padding:32px;font-size:14px;color:var(--ink3);font-weight:700}
+
+#qna-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;max-width:480px;margin:0 auto;flex-direction:column}
+#qna-screen.show{display:flex}
+.qna-notice{background:#fff5ef;padding:10px 16px;font-size:12px;color:var(--orange);text-align:center;border-bottom:2px solid #ffd4b8;font-weight:800}
+.qna-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qna-msg{max-width:85%;padding:10px 14px;font-size:14px;line-height:1.6;word-break:break-word;border-radius:18px;font-weight:700}
+.qna-msg.mine{align-self:flex-end;background:var(--orange);color:white;border-radius:18px 18px 4px 18px}
+.qna-msg.other{align-self:flex-start;background:var(--white);color:var(--ink);border-radius:18px 18px 18px 4px;border:2px solid var(--border)}
+.qna-msg-name{font-size:10px;color:var(--orange);margin-bottom:3px;font-weight:900}
+.qna-msg-time{font-size:10px;opacity:0.5;margin-top:3px;text-align:right}
+.qna-input-bar{background:var(--white);border-top:2px solid var(--border);padding:10px 12px;display:flex;gap:8px;flex-shrink:0}
+.qna-input{flex:1;padding:10px 16px;border:2px solid var(--border);border-radius:20px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;outline:none;background:var(--bg);color:var(--ink);-webkit-appearance:none}
+.qna-input:focus{border-color:var(--orange)}
+.qna-send{width:44px;height:44px;background:var(--orange);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 #c4541a}
+.qna-empty{text-align:center;color:var(--ink3);padding:40px 20px;font-size:14px;line-height:1.8;font-weight:700}
+
+#memo-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;max-width:480px;margin:0 auto;flex-direction:column}
+#memo-screen.show{display:flex}
+.memo-body{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px}
+.memo-textarea{flex:1;width:100%;padding:16px;border:2px solid var(--border);border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;line-height:1.8;resize:none;outline:none;background:var(--white);color:var(--ink);-webkit-appearance:none;font-weight:700}
+.memo-textarea:focus{border-color:var(--orange)}
+.memo-saved{font-size:12px;color:var(--orange);text-align:center;min-height:16px;font-weight:800}
+
+#ranking-screen{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;max-width:480px;margin:0 auto;flex-direction:column}
+#ranking-screen.show{display:flex;flex-direction:column}
+.rank-body{flex:1;overflow-y:auto;padding:14px}
+.rank-section{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:16px;margin-bottom:10px}
+.rank-section-title{font-size:12px;font-weight:900;color:var(--ink2);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.podium-wrap{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:8px}
+.podium-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.podium-medal{font-size:28px;line-height:1}
+.podium-school-img{width:40px;height:40px;border-radius:50%;object-fit:contain;border:2px solid var(--border);background:white}
+.podium-block{width:100%;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px 6px 8px}
+.podium-rank1{background:linear-gradient(180deg,#fff5ef,#ffe0cc);border:2px solid #ffd4b8;min-height:80px}
+.podium-rank2{background:var(--bg);border:2px solid var(--border);min-height:56px}
+.podium-rank3{background:var(--bg);border:2px solid var(--border);min-height:40px}
+.podium-name{font-size:11px;font-weight:900;color:var(--ink);text-align:center}
+.podium-avg{font-size:12px;color:var(--orange);font-weight:900}
+.podium-count{font-size:10px;color:var(--ink3);font-weight:700}
+.rank-list{display:flex;flex-direction:column;gap:6px}
+.rank-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:2px solid var(--border)}
+.rank-item.me{background:#fff5ef;border-color:var(--orange)}
+.rank-num{font-size:16px;font-weight:900;width:26px;text-align:center;flex-shrink:0;color:var(--ink3)}
+.rank-num.top1{color:var(--orange)}.rank-num.top2{color:#888}.rank-num.top3{color:#cd7f32}
+.rank-nick{font-size:13px;font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-school{font-size:11px;color:var(--ink3);font-weight:700}
+.rank-stamps{font-size:14px;font-weight:900;color:var(--orange);flex-shrink:0}
+.rank-loading{text-align:center;padding:24px;font-size:13px;color:var(--ink3);font-weight:700}
+
+/* 완료 화면 */
+.complete-wrap{min-height:100vh;background:linear-gradient(135deg,#ff7a2f 0%,#ffd23f 100%);display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.complete-card{text-align:center;width:100%}
+.seal{width:130px;height:130px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:pulse 1.5s ease-in-out infinite alternate;font-size:56px}
+@keyframes pulse{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0.4)}to{transform:scale(1.05);box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.c-title{font-size:32px;font-weight:900;color:white;margin-bottom:6px;text-shadow:0 2px 4px rgba(0,0,0,0.15)}
+.c-div{width:60px;height:3px;background:white;margin:14px auto;border-radius:3px;opacity:0.6}
+.c-sub{font-size:14px;color:rgba(255,255,255,0.9);margin-bottom:24px;line-height:1.9;font-weight:700}
+.c-info{background:rgba(255,255,255,0.25);border:2px solid rgba(255,255,255,0.4);border-radius:20px;padding:18px 24px;font-size:14px;color:white;margin:0 auto 24px;line-height:2.2;max-width:320px;font-weight:700}
+.c-info strong{font-weight:900}
+.btn-confirm{padding:14px 40px;background:white;border:none;border-radius:20px;font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;color:var(--orange);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,0.15);transition:all 0.15s}
+.btn-confirm:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,0.15)}
+
+@keyframes fadeInMain{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.main-fadein{animation:fadeInMain 0.4s ease forwards}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-left">
+      <span class="header-emoji">📰</span>
+      <div>
+        <div class="header-title">동아일보 채용설명회</div>
+        <div class="header-sub">GALLERY MISSION RALLY 2026</div>
+      </div>
+    </div>
+  </div>
+  <div id="main"></div>
+</div>
+
+<div class="confirm-overlay" id="article-confirm-overlay">
+  <div class="confirm-box">
+    <div style="font-size:32px;margin-bottom:10px">📰</div>
+    <div class="confirm-title" id="article-confirm-title">기사 보러 갈까요?</div>
+    <div class="confirm-sub">동아일보 기사 페이지로 이동해요!</div>
+    <div class="confirm-btns">
+      <button class="cbtn-cancel" onclick="document.getElementById('article-confirm-overlay').classList.remove('show')">닫기</button>
+      <button class="cbtn-ok" onclick="const l=document.getElementById('article-confirm-overlay').dataset.link;document.getElementById('article-confirm-overlay').classList.remove('show');const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);if(isIOS){window.location.href=l;}else{window.open(l,'_blank');}">이동!</button>
+    </div>
+  </div>
+</div>
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div style="font-size:32px;margin-bottom:10px">🔄</div>
+    <div class="confirm-title">처음으로 돌아갈까요?</div>
+    <div class="confirm-sub">스탬프 기록이 모두 초기화돼요!</div>
+    <div class="confirm-btns">
+      <button class="cbtn-cancel" onclick="hideConfirm()">계속하기</button>
+      <button class="cbtn-ok" onclick="resetAll()">처음으로</button>
+    </div>
+  </div>
+</div>
+
+<div id="seat-screen">
+  <div class="seat-school-badge" id="seat-badge"></div>
+  <div class="seat-welcome" id="seat-welcome"></div>
+  <div class="seat-desc" id="seat-desc"></div>
+  <div class="seat-svg-wrap" id="seat-svg"></div>
+  <div class="seat-zone-hint" id="seat-zone-hint"></div>
+  <button class="seat-enter-btn" id="seat-enter-btn" onclick="enterMain()"></button>
+</div>
+
+<div id="timetable-screen">
+  <div class="sub-topbar"><button class="sub-close" onclick="closeTimetable()">✕</button><div class="sub-topbar-title">📅 시간표</div></div>
+  <div class="tt-body" id="tt-body"></div>
+</div>
+<div id="jokbo-screen">
+  <div class="sub-topbar"><button class="sub-close" onclick="closeJokbo()">✕</button><div class="sub-topbar-title">📚 채용족보</div></div>
+  <div class="jokbo-body"><div class="year-tabs" id="year-tabs"></div><div id="jokbo-content"></div></div>
+</div>
+<div id="qna-screen">
+  <div class="sub-topbar"><button class="sub-close" onclick="closeQnA()">✕</button><div class="sub-topbar-title">💬 실시간 Q&A</div></div>
+  <div class="qna-notice">✨ 질문을 남겨주시면 선배들이 Q&A 시간에 답변해드립니다</div>
+  <div class="qna-messages" id="qna-messages"><div class="qna-empty">💬 질문을 입력하면<br>실시간으로 답변해드려요!</div></div>
+  <div class="qna-input-bar">
+    <input class="qna-input" id="qna-input" type="text" placeholder="질문을 입력하세요..." maxlength="300" autocomplete="off">
+    <button class="qna-send" onclick="sendQnA()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+<div id="memo-screen">
+  <div class="sub-topbar"><button class="sub-close" onclick="closeMemo()">✕</button><div class="sub-topbar-title">📝 메모장</div></div>
+  <div class="memo-body"><textarea class="memo-textarea" id="memo-textarea" placeholder="강의 내용, 질문, 느낀 점을 자유롭게 메모하세요! 😊" oninput="autoSaveMemo()"></textarea><div class="memo-saved" id="memo-saved"></div></div>
+</div>
+<div id="ranking-screen">
+  <div class="sub-topbar"><button class="sub-close" onclick="closeRanking()">✕</button><div class="sub-topbar-title">🏆 실시간 랭킹</div></div>
+  <div class="rank-body">
+    <div class="rank-section"><div class="rank-section-title">🏫 학교별 순위 (평균 스탬프)</div><div id="school-chart"><div class="rank-loading">불러오는 중... ⏳</div></div></div>
+    <div class="rank-section"><div class="rank-section-title">👤 개인 순위</div><div class="rank-list" id="personal-list"><div class="rank-loading">불러오는 중... ⏳</div></div></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCLoPPcte1rpKAwwr52CknNqqxxQgywT2k",authDomain:"donga-hr.firebaseapp.com",databaseURL:"https://donga-hr-default-rtdb.firebaseio.com",projectId:"donga-hr",storageBucket:"donga-hr.firebasestorage.app",messagingSenderId:"598489004361",appId:"1:598489004361:web:6754d1f499db63c30dc298"});
+window._db=firebase.database();
+const LS_KEY='donga_rally_2025';
+const NICKNAMES=['열정가득 현장기자','밤새는 특파원','부장님의 애제자','카페인충전 마감기자','눈빛날카로운 취재왕','신입인척 베테랑','특종을노리는 탐정기자','밥은먹었나 현장르포','마감5분전 뉴스헌터','잠못자는 조간기자','커피세잔째 편집장','독점취재 전문기자','노트북들고뛰는 특파원','팩트만말하는 진실탐정','카메라메고달리는 기자','오늘도야근 마감전사','세상을바꾸는 펜끝','질문폭격 인터뷰어','현장냄새나는 르포기자','특종하나만 기다리는 헌터','사진찍는 현장기자','독자를위한 진실추적자','새벽네시 조간담당','호외호외 속보기자','날카로운질문 팩트체커','마이크잡은 현장기자','취재수첩꽉찬 베테랑','기사쓰는 야행성동물','편집국의 新예비기자','첫발내딛는 언론인','꿈꾸는 특종헌터','뉴스를만드는 사람','현장누비는 탐험기자','글쓰는 밤의전사','진실을캐는 두더지기자','독점입수 단독기자','오늘의헤드라인 작성자','커피한잔의 마감여유','취재현장 돌격대장','부장몰래쓰는 특종','뉴스룸의 막내기자','데스크에서날아온 특파원','취재가좋은 길치기자','렌즈너머 세상기자','질문하나로 승부하는 기자','노트한권다쓴 현장맨','인터뷰의달인 소통왕','기사한줄에올인 뉴스쟁이','헤드라인장인 편집러','취재현장 신출내기','마감벨울리는 뉴스요정'];
+const STAMPS=[{id:'camera',label:'지폐',code:'DONGA_EXHIBIT_1',link:'https://www.donga.com/news/Society/article/all/20240623/125574152/1'},{id:'drone',label:'무인기',code:'DONGA_EXHIBIT_2',link:'https://www.donga.com/news/Society/article/all/20250702/131921510/2'},{id:'newspaper',label:'신문',code:'DONGA_EXHIBIT_3',link:'https://www.donga.com/news/Society/article/all/20250124/130926573/1'},{id:'pen',label:'펜',code:'DONGA_EXHIBIT_4',link:'https://www.donga.com/news/Society/article/all/20240617/125459793/2'},{id:'phone',label:'카메라',code:'DONGA_EXHIBIT_5',link:'https://www.donga.com/news/Politics/article/all/20220726/114667059/1'},{id:'gun',label:'총',code:'DONGA_EXHIBIT_6',link:'https://www.donga.com/news/Politics/article/all/20230224/118049117/1'},{id:'building',label:'아파트',code:'DONGA_EXHIBIT_7',link:'https://www.donga.com/news/Society/article/all/20250122/130917576/1'},{id:'star',label:'별',code:'DONGA_EXHIBIT_8',link:'https://www.donga.com/news/Society/article/all/20251016/132570331/2'}];
+const LECTURES=[{id:'lec1',label:'MY DONGA',code:'DONGA_LECTURE_1',link:''},{id:'lec2',label:'MY LIFE',code:'DONGA_LECTURE_2',link:''},{id:'lec3',label:'MY HERO',code:'DONGA_LECTURE_3',link:''},{id:'lec4',label:'MY STORY',code:'DONGA_LECTURE_4',link:''}];
+const ICONS={camera:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">₩</text></svg>`,drone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 L12 18 L20 6"/></svg>`,newspaper:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="M2 15h10"/><path d="M2 11h3"/><path d="M2 19h10"/></svg>`,pen:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,phone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,gun:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><rect x="10" y="4" width="4" height="5" rx="1"/><path d="M14 6 Q18 2 16 0"/></svg>`,building:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="4" y1="22" x2="20" y2="22"/><rect x="7" y="5" width="3" height="3"/><rect x="14" y="5" width="3" height="3"/><rect x="7" y="11" width="3" height="3"/><rect x="14" y="11" width="3" height="3"/><rect x="9" y="16" width="6" height="6"/></svg>`,star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/></svg>`};
+const SCHOOL_DATA={yonsei:{label:'연세대',sub:'춘추화백실',img:'yonsei.jpg',badgeClass:'badge-yonsei',color:'#003876'},korea:{label:'고려대',sub:'KUMA',img:'korea.gif',badgeClass:'badge-korea',color:'#8b0000'},skku:{label:'성균관대',sub:'예필재',img:'skku.jpg',badgeClass:'badge-skku',color:'#4a7c3f'}};
+const TIMETABLE=[{time:'13:00~13:10',session:'오프닝',speaker:'인사팀장',items:['회사소개 및 참석자 소개']},{time:'13:10~13:30',session:'전형소개',speaker:'인사팀 매니저',items:['채용절차. 인턴과정','Back to the 20s소개']},{time:'13:30~14:30',session:'직무소개',speaker:'편집국 기자',items:['동아일보 기자의 하루 일과','부서별 업무 소개']},{time:'14:30~15:30',session:'히어로콘텐츠',speaker:'히어로콘텐츠 리더',items:['히어로콘텐츠 기획, 취재기']},{time:'15:30~16:30',session:'선배와의 이야기',speaker:'저연차 기자',items:['언론고시 준비과정','동아일보 인턴과정 소개']},{time:'16:30~',session:'Q & A',speaker:'-',items:[]}];
+const JOKBO={2025:{timeline:[{emoji:'📋',title:'지원서 접수',date:'8/18(월) ~ 9/1(월)',desc:''},{emoji:'✏️',title:'필기시험',date:'9/13(토)',desc:''},{emoji:'🗣️',title:'면접전형',date:'9/26(금)',desc:''},{emoji:'🏢',title:'인턴활동',date:'10/13(월) ~ 11/21(금)',desc:''},{emoji:'🎉',title:'최종입사',date:'12/8(월)',desc:''}],hired:'7',exam:{essay:'내년 정부 예산안은 728조 원 규모로 편성됐습니다. 올해 본예산보다 55조 늘어났고, 8.1% 증가한 것입니다. 저성장의 늪에 빠진 경제를 살리기 위해 확장재정정책을 펼 수밖에 없다는 것이 현 정부의 생각입니다.<br><br>하지만 야당은 지나친 확장 재정은 재정중독을 부를 수 있고, 빠르게 늘어난 나라빚은 결국 미래 세대가 다 갚아야 하는 부담이라고 주장합니다.<br><br>현재 국내외 경제 상황을 감안할 때 여러분이 생각하는 적정한 재정편성 방식은 무엇입니까.',writing:'123'}},2024:{timeline:[{emoji:'📋',title:'지원서 접수',date:'8/12(월) ~ 8/26(월)',desc:''},{emoji:'✏️',title:'필기시험',date:'9/7(토)',desc:''},{emoji:'🗣️',title:'면접전형',date:'9/21(토)',desc:''},{emoji:'🏢',title:'인턴활동',date:'9/30(월) ~ 11/8(금)',desc:''},{emoji:'🎉',title:'최종입사',date:'11/25(월)',desc:''}],hired:'8',exam:{essay:'최근 수십 년간 바뀌지 않은 상속세 부과 기준을 손봐야 한다는 여론이 일고 있습니다.<br><br>바람직한 상속세 개편 방향은 어떤 것이라고 생각하는지 기술하시오.',writing:'화'}},2023:{timeline:[{emoji:'📋',title:'지원서 접수',date:'8/7(월) ~ 8/21(월)',desc:''},{emoji:'✏️',title:'필기시험',date:'9/2(토)',desc:''},{emoji:'🗣️',title:'면접전형',date:'9/16(토)',desc:''},{emoji:'🏢',title:'인턴활동',date:'10/4(목) ~ 11/16(목)',desc:''},{emoji:'🎉',title:'최종입사',date:'12/4(월)',desc:''}],hired:'7',exam:{essay:'사법입원제 도입에 대한 찬반 의견과 그 이유를 서술해주시오.',writing:'AI'}},2022:{timeline:[{emoji:'📋',title:'지원서 접수',date:'8/11(목) ~ 8/25(목)',desc:''},{emoji:'✏️',title:'필기시험',date:'9/3(토)',desc:''},{emoji:'🗣️',title:'면접전형',date:'9/18(일)',desc:''},{emoji:'🏢',title:'인턴활동',date:'9/26(월) ~ 11/9(수)',desc:''},{emoji:'🎉',title:'최종입사',date:'12/5(월)',desc:''}],hired:'7',exam:{essay:'복지 신청주의의 장점과 단점에 대해 서술하고, 현 단계에서 이를 유지하는 것과 폐지하는 것 중 어떤 방안이 바람직한지 논하시오.',writing:'관'}},2021:{timeline:[{emoji:'📋',title:'지원서 접수',date:'7/21(수) ~ 8/2(월)',desc:''},{emoji:'✏️',title:'필기시험',date:'8/14(토)',desc:''},{emoji:'🗣️',title:'면접전형',date:'8/22(일)',desc:''},{emoji:'🏢',title:'인턴활동',date:'9/6(월) ~ 10/29(금)',desc:''},{emoji:'🎉',title:'최종입사',date:'11/17(수)',desc:''}],hired:'6',exam:{essay:'국민 재난지원금 지급 방안 중 어느 방안이 가장 바람직한지 밝히고 그 이유를 논술하시오.',writing:'기본실무역량 평가 문제',writingLabel:'기본실무역량 평가'}}};
+
+let user={name:'',school:''};
+let state={exhibit:new Array(8).fill(false),lecture:new Array(4).fill(false)};
+let currentYear=2025;
+
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({user,exhibit:state.exhibit,lecture:state.lecture}));}catch(e){}}
+function load(){try{const r=localStorage.getItem(LS_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function clearSave(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+function showToast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function getOrCreateNickname(){const key='donga_nickname_'+user.name+user.school;let nick='';try{nick=localStorage.getItem(key)||'';}catch(e){}if(!nick){let hash=0;const seed=user.name+user.school;for(let i=0;i<seed.length;i++)hash=(hash*31+seed.charCodeAt(i))%NICKNAMES.length;nick=NICKNAMES[Math.abs(hash)];try{localStorage.setItem(key,nick);}catch(e){}}return nick;}
+function init(){const saved=load();if(saved&&saved.user&&saved.user.name&&saved.user.school){user=saved.user;state.exhibit=saved.exhibit||new Array(8).fill(false);state.lecture=saved.lecture||new Array(4).fill(false);const total=state.exhibit.filter(Boolean).length+state.lecture.filter(Boolean).length;renderHome();setTimeout(()=>showToast('👋 다시 오셨군요 '+user.name+'님! ('+total+'/'+(STAMPS.length+LECTURES.length)+')'),300);}else{renderLogin();}checkURLQR();}
+function renderLogin(){user={name:'',school:''};document.getElementById('main').innerHTML=`<div class="login-wrap"><div class="login-hero"><span class="login-big-emoji">👋</span><div class="login-title">채용설명회에<br><span>오신 것을 환영해요!</span></div><div class="login-sub">이름과 소속을 입력해주세요 😊</div></div><div class="bubble"><label class="input-label">✏️ 이름</label><input class="fun-input" id="inp-name" type="text" placeholder="이름을 입력하세요" oninput="checkReady()" autocomplete="off"><label class="input-label">🏫 소속 학교</label><div class="school-grid">${Object.entries(SCHOOL_DATA).map(([k,v])=>`<button class="school-card ${k}" id="sb-${k}" onclick="selectSchool('${k}')"><img src="${v.img}" alt="${v.label}"><span>${v.label}</span><span class="school-card-sub">${v.sub}</span></button>`).join('')}</div></div><div class="login-hint" id="login-btn-hint"></div><button class="fun-btn" id="login-btn" onclick="onLoginBtnClick()">🚀 입장하기!</button></div>`;}
+function selectSchool(k){user.school=k;document.querySelectorAll('.school-card').forEach(b=>b.classList.remove('selected'));document.getElementById('sb-'+k).classList.add('selected');checkReady();}
+function checkReady(){const name=(document.getElementById('inp-name').value||'').trim();const btn=document.getElementById('login-btn');if(name&&user.school)btn.classList.add('ready');else btn.classList.remove('ready');const hint=document.getElementById('login-btn-hint');if(hint)hint.textContent='';}
+function onLoginBtnClick(){const name=(document.getElementById('inp-name').value||'').trim();const hint=document.getElementById('login-btn-hint');if(!name&&!user.school){if(hint)hint.textContent='이름과 학교를 입력해 주세요!';}else if(!name){if(hint)hint.textContent='이름을 입력해 주세요!';}else if(!user.school){if(hint)hint.textContent='소속 학교를 선택해 주세요!';}else doLogin();}
+function doLogin(){const name=(document.getElementById('inp-name').value||'').trim();if(!name||!user.school)return;user.name=name;state={exhibit:new Array(8).fill(false),lecture:new Array(4).fill(false)};save();showSeatScreen();}
+function showSeatScreen(){const sd=SCHOOL_DATA[user.school];const imgMap={yonsei:'yonsei.jpg',korea:'korea.gif',skku:'skku.jpg'};const el=document.getElementById('seat-badge');el.style.background=sd.color;el.style.display='flex';el.style.alignItems='center';el.style.gap='8px';el.innerHTML='<img src="'+imgMap[user.school]+'" style="width:20px;height:20px;border-radius:50%;object-fit:contain;background:white;padding:1px"> '+sd.label+' · '+sd.sub;document.getElementById('seat-welcome').textContent=user.name+'님의 자리를 안내해드려요!';document.getElementById('seat-desc').textContent='아래 좌석 배치도를 확인해주세요 😊';const cx=160,cy=145,R=128,r=52;function pt(cx,cy,radius,deg){const rad=deg*Math.PI/180;return[cx+radius*Math.cos(rad),cy+radius*Math.sin(rad)];}const a1=180,a2=240,a3=300,a4=360;function sector(a_start,a_end,fillColor,steps){steps=steps||20;let d='';const[ox1,oy1]=pt(cx,cy,r,a_start);const[ox2,oy2]=pt(cx,cy,R,a_start);d+='M '+ox1+' '+oy1+' L '+ox2+' '+oy2+' ';for(let i=1;i<=steps;i++){const a=a_start+(a_end-a_start)*i/steps;const[px,py]=pt(cx,cy,R,a);d+='L '+px+' '+py+' ';}const[ix2,iy2]=pt(cx,cy,r,a_end);d+='L '+ix2+' '+iy2+' ';for(let i=1;i<=steps;i++){const a=a_end+(a_start-a_end)*i/steps;const[px,py]=pt(cx,cy,r,a);d+='L '+px+' '+py+' ';}d+='Z';return'<path d="'+d+'" fill="'+fillColor+'" stroke="#fff9f0" stroke-width="3"/>';}function textAt(cx,cy,R,r,a_start,a_end,lines,color){const aMid=(a_start+a_end)/2;const rMid=(R+r)/2;const[tx,ty]=pt(cx,cy,rMid,aMid);let res='';const lineH=15;const startY=ty-(lines.length-1)*lineH/2;lines.forEach((line,i)=>{const fw=i===0?'700':'400';const fs=i===0?12:10;res+='<text x="'+tx+'" y="'+(startY+i*lineH)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+fw+'" fill="'+color+'" font-family="sans-serif">'+line+'</text>';});return res;}const gray='#e8e0d4';const yFill=user.school==='yonsei'?'#003876':gray;const kFill=user.school==='korea'?'#8b0000':gray;const sFill=user.school==='skku'?'#4a7c3f':gray;const yTxt=user.school==='yonsei'?'white':'#b0a090';const kTxt=user.school==='korea'?'white':'#b0a090';const sTxt=user.school==='skku'?'white':'#b0a090';const svg='<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">'+sector(a1,a2,yFill)+sector(a2,a3,kFill)+sector(a3,a4,sFill)+textAt(cx,cy,R,r,a1,a2,['연세대','춘추화백실'],yTxt)+textAt(cx,cy,R,r,a2,a3,['고려대','KUMA'],kTxt)+textAt(cx,cy,R,r,a3,a4,['성균관대','예필재'],sTxt)+'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="white" stroke="#f0e6d3" stroke-width="2"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10" fill="#c4b49a" font-family="sans-serif">강단</text><rect x="95" y="'+(cy+r+6)+'" width="130" height="28" rx="10" fill="#f0e6d3"/><text x="160" y="'+(cy+r+24)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#b0a090" font-family="sans-serif">LED 화면</text></svg>';document.getElementById('seat-svg').innerHTML=svg;document.getElementById('seat-zone-hint').style.display='none';const btnEl=document.getElementById('seat-enter-btn');btnEl.style.background=sd.color;btnEl.textContent='✓ 확인!';const seatEl=document.getElementById('seat-screen');seatEl.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>seatEl.classList.add('show')));}
+function enterMain(){const seatEl=document.getElementById('seat-screen');seatEl.style.transform='translateY(100%)';seatEl.style.transition='transform 0.35s ease-in';setTimeout(()=>{seatEl.classList.remove('show');seatEl.style.transform='';seatEl.style.transition='';seatEl.style.display='none';renderHome(true);const pq=sessionStorage.getItem('pending_qr');if(pq){sessionStorage.removeItem('pending_qr');setTimeout(()=>openArticleByCode(pq),400);}},350);}
+function renderHome(fadein){const sd=SCHOOL_DATA[user.school];const total=state.exhibit.filter(Boolean).length+state.lecture.filter(Boolean).length;const imgMap={yonsei:'yonsei.jpg',korea:'korea.gif',skku:'skku.jpg'};document.getElementById('main').innerHTML=`<div class="user-bar"><div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden"><span class="user-name-text">${user.name}</span><span class="school-badge ${sd.badgeClass}"><img src="${imgMap[user.school]}" alt="${sd.label}"> ${sd.label} · ${sd.sub}</span></div><button class="btn-home-fun" onclick="showConfirm()">처음으로</button></div><div class="home-section${fadein?' main-fadein':''}"><div class="home-greeting">안녕하세요,<br><span>${user.name}님!</span> 👋</div><div class="home-sub">언론고시반과 함께하는 동아일보 채용설명회</div><div class="menu-grid"><div class="menu-card" onclick="openTimetable()"><span class="menu-icon">📅</span><div class="menu-title">시간표</div><div class="menu-desc">오늘의 일정 확인!</div></div><div class="menu-card orange-card" onclick="renderMain(true)"><span class="menu-icon">🎯</span><div class="menu-title">스탬프 모으기</div><div class="menu-desc">스탬프 ${total}/${STAMPS.length+LECTURES.length} 달성!</div></div><div class="menu-card blue-card" onclick="openQnA()"><span class="menu-icon">💬</span><div class="menu-title">실시간 Q&A</div><div class="menu-desc">익명으로 질문하세요!</div></div><div class="menu-card yellow-card" onclick="openJokbo()"><span class="menu-icon">📚</span><div class="menu-title">채용족보</div><div class="menu-desc">역대 채용 & 필기문제</div></div><div class="menu-card pink-card" onclick="openMemo()"><span class="menu-icon">📝</span><div class="menu-title">메모장</div><div class="menu-desc">내 폰에만 저장돼요</div></div><div class="menu-card green-card" onclick="openInstagram()"><span class="menu-icon">📸</span><div class="menu-title">채용 인스타그램</div><div class="menu-desc">@donga_recruit</div></div></div></div>`;}
+function showConfirm(){document.getElementById('confirm-overlay').classList.add('show');}
+function hideConfirm(){document.getElementById('confirm-overlay').classList.remove('show');}
+function renderMain(fadein){const sd=SCHOOL_DATA[user.school];const eC=state.exhibit.filter(Boolean).length,lC=state.lecture.filter(Boolean).length;const imgMap={yonsei:'yonsei.jpg',korea:'korea.gif',skku:'skku.jpg'};let html=`<div class="user-bar"><div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden"><span class="user-name-text">${user.name}</span><span class="school-badge ${sd.badgeClass}"><img src="${imgMap[user.school]}" alt="${sd.label}"> ${sd.label} · ${sd.sub}</span></div><button class="btn-home-fun" onclick="renderHome()">← 홈</button></div><div class="camera-guide"><div style="font-size:22px">📷</div><div class="camera-guide-text"><strong>기본 카메라로 QR을 찍어보세요!</strong>각 전시물 옆 QR을 찍으면 관련 기사가 나옵니다</div></div><div class="ranking-btn-wrap" style="padding:14px 18px 0"><button class="ranking-btn" onclick="openRanking()">🏆 실시간 랭킹 보기</button></div><div class="stamp-section"><div class="stamp-header"><span class="stamp-label">🎯 전시 스탬프</span><span class="stamp-count">${eC} / 8</span></div><div class="pbar"><div class="pfill" style="width:${eC/8*100}%"></div></div><div class="stamp-grid">`;STAMPS.forEach((s,i)=>{const done=state.exhibit[i];html+=`<div class="stamp-cell${done?' done':''}" onclick="${done?`confirmArticle('exhibit',${i})`:`showToast('🔍 아직 찾지 못했어요!')`}">${ICONS[s.id]}<span class="stamp-num">${i+1}</span></div>`;});html+=`</div><hr class="stamp-divider"><div class="stamp-header"><span class="stamp-label">📚 강의 스탬프</span><span class="stamp-count">${lC} / 4</span></div><div class="pbar"><div class="pfill gold" style="width:${lC/4*100}%"></div></div><div class="stamp-grid-lec">`;LECTURES.forEach((l,i)=>{const done=state.lecture[i];html+=`<div class="stamp-cell-lec${done?' done':''}" onclick="${done?`showToast('✅ 수강 완료!')`:`showToast('📋 강의 중 QR을 찍어보세요!')`}">${done?'✓ ':''} ${l.label}</div>`;});html+=`</div></div>`;document.getElementById('main').innerHTML=html;}
+function saveRanking(){if(!window._db)return;const nickname=getOrCreateNickname();const total=state.exhibit.filter(Boolean).length+state.lecture.filter(Boolean).length;const sd=SCHOOL_DATA[user.school];const uid=(user.name+user.school).replace(/[^a-zA-Z0-9가-힣]/g,'_');window._db.ref('rankings/'+uid).set({nickname,school:user.school,schoolLabel:sd.label+' '+sd.sub,stamps:total,updatedAt:Date.now()});}
+function openArticleByCode(code){const ei=STAMPS.findIndex(s=>s.code===code);const li=LECTURES.findIndex(l=>l.code===code);if(ei>=0){const item=STAMPS[ei];if(!state.exhibit[ei]){state.exhibit[ei]=true;save();saveRanking();}const total=state.exhibit.filter(Boolean).length+state.lecture.filter(Boolean).length;showToast('🎉 스탬프 적립 완료! ('+total+'/'+(STAMPS.length+LECTURES.length)+')');renderStamps();if(total===STAMPS.length+LECTURES.length)setTimeout(showComplete,1000);if(item.link)setTimeout(()=>{const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);if(isIOS){window.location.href=item.link;}else{window.open(item.link,'_blank');}},700);}else if(li>=0){if(!state.lecture[li]){state.lecture[li]=true;save();saveRanking();}const total=state.exhibit.filter(Boolean).length+state.lecture.filter(Boolean).length;showToast('🎉 스탬프 적립 완료! ('+total+'/'+(STAMPS.length+LECTURES.length)+')');renderStamps();if(total===STAMPS.length+LECTURES.length)setTimeout(showComplete,1000);}else{showToast('❌ 알 수 없는 QR이에요');}}
+function renderStamps(){const main=document.getElementById('main');if(!main)return;const cells=main.querySelectorAll('.stamp-cell');cells.forEach((cell,i)=>{if(state.exhibit[i])cell.classList.add('done');});const lecCells=main.querySelectorAll('.stamp-cell-lec');lecCells.forEach((cell,i)=>{if(state.lecture[i]){cell.classList.add('done');cell.innerHTML='✓ '+LECTURES[i].label;}});}
+function confirmArticle(type,idx){const item=type==='exhibit'?STAMPS[idx]:LECTURES[idx];if(!item.link){showToast('아직 기사가 준비 중이에요!');return;}document.getElementById('article-confirm-overlay').classList.add('show');document.getElementById('article-confirm-overlay').dataset.link=item.link;}
+function checkURLQR(){try{const params=new URLSearchParams(window.location.search);const qr=params.get('qr');if(!qr)return;history.replaceState(null,'',window.location.pathname);const saved=load();if(!saved||!saved.user||!saved.user.name){sessionStorage.setItem('pending_qr',qr);}else{user=saved.user;state.exhibit=saved.exhibit||new Array(8).fill(false);state.lecture=saved.lecture||new Array(4).fill(false);renderMain(true);setTimeout(()=>openArticleByCode(qr),300);}}catch(e){}}
+function showComplete(){clearSave();const sd=SCHOOL_DATA[user.school];const now=new Date();const t=now.getFullYear()+'.'+String(now.getMonth()+1).padStart(2,'0')+'.'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');const imgMap={yonsei:'yonsei.jpg',korea:'korea.gif',skku:'skku.jpg'};document.getElementById('main').innerHTML=`<div class="complete-wrap"><div class="complete-card"><div class="seal">🎉</div><div class="c-title">미션 완료!</div><div class="c-div"></div><p class="c-sub">${STAMPS.length+LECTURES.length}개의 스탬프를 모두 모았습니다.<br>나가실때 소정의 답례품을 수령해 가세요 🎁</p><div class="c-info"><strong>${user.name}</strong><br><span style="display:inline-flex;align-items:center;gap:6px;margin:4px 0"><img src="${imgMap[user.school]}" style="width:26px;height:26px;border-radius:50%;object-fit:contain;background:white;padding:2px"><span style="color:white;font-weight:900">${sd.label} ${sd.sub}</span></span><br>완료 시각: <strong>${t}</strong></div><button class="btn-confirm" onclick="renderMain()">확인 ✓</button></div></div>`;}
+function resetAll(){hideConfirm();clearSave();state={exhibit:new Array(8).fill(false),lecture:new Array(4).fill(false)};renderLogin();}
+function openTimetable(){const body=document.getElementById('tt-body');body.innerHTML=TIMETABLE.map(t=>`<div class="tt-card"><div class="tt-card-header"><span class="tt-time">${t.time}</span><span class="tt-session">${t.session}</span></div><div class="tt-card-body"><div class="tt-row"><span class="tt-row-label">발표자</span><span class="tt-row-val">${t.speaker}</span></div>${t.items.length>0?`<div class="tt-row"><span class="tt-row-label">내용</span><span class="tt-row-val">${t.items.join('<br>')}</span></div>`:''}</div></div>`).join('');document.getElementById('timetable-screen').style.display='block';}
+function closeTimetable(){document.getElementById('timetable-screen').style.display='none';}
+function openJokbo(){document.getElementById('jokbo-screen').classList.add('show');renderYearTabs();renderJokboContent(currentYear);}
+function closeJokbo(){document.getElementById('jokbo-screen').classList.remove('show');}
+function renderYearTabs(){const years=Object.keys(JOKBO).sort((a,b)=>b-a);document.getElementById('year-tabs').innerHTML=years.map(y=>`<button class="year-tab${y==currentYear?' active':''}" onclick="selectYear(${y})">${y}년</button>`).join('');}
+function selectYear(year){currentYear=year;renderYearTabs();renderJokboContent(year);}
+function renderJokboContent(year){const data=JOKBO[year];if(!data){document.getElementById('jokbo-content').innerHTML='<div class="exam-empty">데이터 준비 중이에요! 🔄</div>';return;}const timeline=data.timeline.map(t=>`<div class="timeline-item"><div class="tl-dot">${t.emoji}</div><div class="tl-content"><div class="tl-title">${t.title}</div><div class="tl-date">${t.date}</div></div></div>`).join('');const writingLabel=data.exam.writingLabel||'작문';const examHtml=data.exam.essay==='추후 입력 예정'?`<div class="exam-empty">📂 ${year}년 필기시험 문제는 곧 업데이트됩니다!</div>`:`<div class="exam-card"><span class="exam-badge essay">논술</span><div class="exam-q">${data.exam.essay}</div></div><div class="exam-card"><span class="exam-badge writing">${writingLabel}</span><div class="exam-q">${data.exam.writing}</div></div>`;document.getElementById('jokbo-content').innerHTML=`<div class="jokbo-card"><div class="jokbo-card-title">📅 ${year}년 채용 일정</div><div class="timeline">${timeline}</div></div><div class="jokbo-card"><div class="jokbo-card-title">🎉 최종 입사 인원</div><div class="result-box"><div class="result-num">${data.hired}</div><div class="result-label">명이 동아일보 기자로<br>최종 입사했습니다! 🎊</div></div></div><div style="padding:4px 4px 12px;font-size:14px;font-weight:900;color:var(--ink)">✏️ ${year}년 필기시험 문제</div>${examHtml}`;}
+function openQnA(){document.getElementById('qna-screen').classList.add('show');initQnA();setTimeout(()=>{const m=document.getElementById('qna-messages');m.scrollTop=m.scrollHeight;},300);}
+function closeQnA(){document.getElementById('qna-screen').classList.remove('show');if(window._qnaUnsub){window._db.ref('qna').off('value',window._qnaUnsub);window._qnaUnsub=null;}}
+function initQnA(){if(window._qnaUnsub)return;window._qnaUnsub=window._db.ref('qna').on('value',(snapshot)=>{const data=snapshot.val();const container=document.getElementById('qna-messages');if(!container)return;if(!data){container.innerHTML='<div class="qna-empty">💬 질문을 입력하면<br>실시간으로 답변해드려요!</div>';return;}const msgs=Object.values(data).sort((a,b)=>(a.ts||0)-(b.ts||0));container.innerHTML=msgs.map(m=>{const isMine=m.uid===(user.name+user.school);const cls=isMine?'mine':'other';const time=m.ts?new Date(m.ts).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'';const nameDiv=!isMine?'<div class="qna-msg-name">'+m.name+'</div>':'';return'<div class="qna-msg '+cls+'">'+nameDiv+m.text+'<div class="qna-msg-time">'+time+'</div></div>';}).join('');container.scrollTop=container.scrollHeight;});}
+function sendQnA(){const input=document.getElementById('qna-input');const text=(input.value||'').trim();if(!text)return;const nickname=getOrCreateNickname();window._db.ref('qna').push({name:nickname,school:user.school,uid:user.name+user.school,text:text,role:'user',ts:Date.now()});input.value='';}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('qna-screen').classList.contains('show'))sendQnA();});
+function openMemo(){document.getElementById('memo-screen').classList.add('show');try{document.getElementById('memo-textarea').value=localStorage.getItem('donga_memo_'+user.name+user.school)||'';}catch(e){}}
+function closeMemo(){document.getElementById('memo-screen').classList.remove('show');}
+let memoTimer=null;
+function autoSaveMemo(){clearTimeout(memoTimer);document.getElementById('memo-saved').textContent='';memoTimer=setTimeout(()=>{try{const val=document.getElementById('memo-textarea').value;localStorage.setItem('donga_memo_'+user.name+user.school,val);document.getElementById('memo-saved').textContent='✓ 저장됐어요!';setTimeout(()=>{document.getElementById('memo-saved').textContent='';},2000);}catch(e){}},800);}
+function openRanking(){document.getElementById('ranking-screen').classList.add('show');loadRanking();}
+function closeRanking(){document.getElementById('ranking-screen').classList.remove('show');}
+function loadRanking(){if(!window._db)return;window._db.ref('rankings').on('value',snapshot=>{const data=snapshot.val()||{};const entries=Object.values(data);entries.sort((a,b)=>b.stamps-a.stamps);const myNick=getOrCreateNickname();const personalList=document.getElementById('personal-list');if(!personalList)return;if(entries.length===0){personalList.innerHTML='<div class="rank-loading">아직 참가자가 없어요 😊</div>';}else{const top20=entries.slice(0,20);const myIdx=entries.findIndex(e=>e.nickname===myNick);const myEntry=myIdx>=20?entries[myIdx]:null;const medals=['🥇','🥈','🥉'];let html=top20.map((e,i)=>{const isMe=e.nickname===myNick;const numClass=i<3?'top'+(i+1):'';return'<div class="rank-item'+(isMe?' me':'')+'"><div class="rank-num '+numClass+'">'+(medals[i]||i+1)+'</div><div style="flex:1;overflow:hidden"><div class="rank-nick">'+e.nickname+(isMe?' (나)':'')+'</div><div class="rank-school">'+e.schoolLabel+'</div></div><div class="rank-stamps">★'+e.stamps+'</div></div>';}).join('');if(myEntry){html+='<div style="text-align:center;color:var(--ink3);font-size:14px;padding:6px 0">· · ·</div><div class="rank-item me"><div class="rank-num">'+(myIdx+1)+'</div><div style="flex:1;overflow:hidden"><div class="rank-nick">'+myEntry.nickname+' (나)</div><div class="rank-school">'+myEntry.schoolLabel+'</div></div><div class="rank-stamps">★'+myEntry.stamps+'</div></div>';}personalList.innerHTML=html;}const schoolMap={yonsei:{label:'연세대',color:'#003876',img:'yonsei.jpg',total:0,count:0},korea:{label:'고려대',color:'#8b0000',img:'korea.gif',total:0,count:0},skku:{label:'성균관대',color:'#4a7c3f',img:'skku.jpg',total:0,count:0}};entries.forEach(e=>{if(schoolMap[e.school]){schoolMap[e.school].total+=e.stamps;schoolMap[e.school].count++;}});const schools=Object.entries(schoolMap).map(([k,v])=>({key:k,label:v.label,color:v.color,img:v.img,avg:v.count>0?(v.total/v.count).toFixed(1):0,count:v.count})).sort((a,b)=>b.avg-a.avg);const chart=document.getElementById('school-chart');if(!chart)return;const podiumOrder=schools.length>=3?[schools[1],schools[0],schools[2]]:schools;const blockClass=['podium-rank2','podium-rank1','podium-rank3'];const medals3=schools.length>=3?['🥈','🥇','🥉']:['🥇','🥈','🥉'];chart.innerHTML='<div class="podium-wrap">'+podiumOrder.map((s,i)=>`<div class="podium-item"><div class="podium-medal">${medals3[i]}</div><img class="podium-school-img" src="${s.img}" alt="${s.label}"><div class="podium-block ${blockClass[i]}"><div class="podium-name">${s.label}</div><div class="podium-avg">★ ${s.count>0?s.avg:'-'}</div><div class="podium-count">${s.count>0?s.count+'명':'-'}</div></div></div>`).join('')+'</div>';});}
+function openInstagram(){window.open('https://www.instagram.com/donga_recruit','_blank');}
+window.addEventListener('popstate',function(){if(document.getElementById('qna-screen').classList.contains('show')){closeQnA();history.pushState(null,'',location.href);return;}if(document.getElementById('timetable-screen').style.display==='block'){closeTimetable();history.pushState(null,'',location.href);return;}if(document.getElementById('memo-screen').classList.contains('show')){closeMemo();history.pushState(null,'',location.href);return;}if(document.getElementById('jokbo-screen').classList.contains('show')){closeJokbo();history.pushState(null,'',location.href);return;}if(document.getElementById('ranking-screen').classList.contains('show')){closeRanking();history.pushState(null,'',location.href);return;}history.pushState(null,'',location.href);});
+history.pushState(null,'',location.href);
+init();
+</script>
+</body>
+</html>
